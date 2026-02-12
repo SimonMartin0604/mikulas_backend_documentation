@@ -1,0 +1,49 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum Anyag{
+  wood
+  metal
+  plastic
+  other
+}
+
+model Jatek{
+  id  Int @id @default(autoincrement()) 
+  megnevezes String 
+  anyag   Anyag
+  suly  Int
+  gyerekek GyerekJatekok[]
+}
+
+model Gyerek{
+  id Int @id @default(autoincrement())
+  nev String
+  cim String
+  jorossz Boolean
+  jatekok GyerekJatekok[]
+}
+
+model GyerekJatekok {
+  id Int @id @default(autoincrement())
+  gyerek Gyerek @relation(fields: [gyerekId], references: [id])
+  gyerekId  Int
+  jatek Jatek @relation(fields: [jatekId], references: [id])
+  jatekId  Int
+}
+
+
