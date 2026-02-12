@@ -1,6 +1,9 @@
 import { ApiProperty } from "@nestjs/swagger";
 import { IsBoolean, IsNotEmpty, IsString } from "class-validator";
 
+/**
+ * Létrehoz egy új gyereket.
+ */
 export class CreateGyerekDto {
     @IsString()
     @IsNotEmpty()
